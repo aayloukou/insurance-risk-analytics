@@ -1,0 +1,9 @@
+,mean_abs_shap
+vehicle,0.5592337
+zone,0.36086813
+speed_band,0.34557113
+role,0.28663442
+age,0.28237566
+light,0.20542541
+mois,0.056336038
+weather,0.035920914
