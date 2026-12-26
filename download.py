@@ -13,7 +13,7 @@ def clean(s):
 def fetch(row):
     name=row['file']
     kind,yr=name[:-4].split('_')
-    candidates=[r for r in resources if r['format'].lower()=='csv' and 'immat' not in clean(r['title']) and yr in clean(r['title']) and kind[:4] in clean(r['title'])]
+    candidates=[r for r in resources if 'immat' not in clean(r['title']) and yr in clean(r['title']) and kind[:3] in clean(r['title'])]
     if len(candidates)!=1:
         raise ValueError((name,[r['title'] for r in resources if yr in r['title']]))
     path=Path('raw')/yr/name
