@@ -25,3 +25,4 @@ def fetch(row):
     print(name,flush=True)
 with ThreadPoolExecutor(3) as pool:
     list(pool.map(fetch,csv.DictReader(open('audit.csv'))))
+

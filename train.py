@@ -14,7 +14,9 @@ z=enc.transform(features[~train])
 y=d.severe[train]
 v=d.severe[~train]
 rows=[]
+predictions={}
 def test(label,p):
+    if label!="Référence": predictions[label]=p
     rows.append([label,roc_auc_score(v,p),average_precision_score(v,p),brier_score_loss(v,p)])
     print(rows[-1],flush=True)
 test('Référence',np.full(len(v),y.mean()))

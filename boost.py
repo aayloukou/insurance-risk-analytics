@@ -20,3 +20,4 @@ s=b.predict(sample,pred_contribs=True)
 np.testing.assert_allclose(s.sum(1),b.predict(sample,output_margin=True),atol=.0001)
 effects=np.add.reduceat(s[:,:-1],np.cumsum([0]+[len(c) for c in enc.categories_[:-1]]),axis=1)
 pd.Series(abs(effects).mean(0),index=cols,name='mean_abs_shap').sort_values(ascending=False).to_csv('shap.csv')
+
