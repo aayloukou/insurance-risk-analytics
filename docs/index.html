@@ -77,5 +77,6 @@ put('importance',Object.entries(D.imp).map(([k,v])=>bar(labels[k],v,.6,N(v,3))).
 select('factor',opts(Object.keys(D.imp)),k=>put('effects',table([tr(labels[k]),'N',T('Effet moyen','Mean effect')],Object.entries(D.shap[k]).sort((a,b)=>b[1][1]-a[1][1]).map(([l,[n,v]])=>[txt(l),N(n),N(v,3)]))),'age');
 put('sensitivity',table(['AUC ROC',T('Initial','Original'),T('Après imputation','After imputation')],Object.entries(D.sensitivity).map(([k,v])=>[tr(k),N(metrics[k].auc,4),N(v,4)])));
 E('lang').onclick=()=>location.href=(en?'index.html':'en.html')+location.hash;
+window.addEventListener('pageshow',()=>setTimeout(()=>document.querySelectorAll('select,input[type=range]').forEach(el=>{for(const t of ['input','change'])el.dispatchEvent(new Event(t))}),0));
 let closed=[];window.onbeforeprint=()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(d=>d.open=true)};window.onafterprint=()=>closed.forEach(d=>d.open=false);E('pdf').onclick=()=>window.print();
 </script></body></html>
